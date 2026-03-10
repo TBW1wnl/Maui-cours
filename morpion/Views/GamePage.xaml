@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiMorpion.ViewModels"
+             x:Class="MauiMorpion.Views.GamePage"
+             x:DataType="vm:GameViewModel"
+             Title="Morpion">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="24"
+          BackgroundColor="#1E1E2E">
+        
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="8"
+                             Margin="0,0,0,24">
+
+            <Label Text="Morpion"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="#CDD6F4"
+                   HorizontalOptions="Center" />
+
+            <Frame BackgroundColor="#313244"
+                   CornerRadius="16"
+                   Padding="16,10"
+                   BorderColor="Transparent"
+                   HorizontalOptions="Center">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="Tour :"
+                           FontSize="18"
+                           TextColor="#A6ADC8"
+                           VerticalOptions="Center" />
+                    <Label Text="{Binding CurrentPlayerSymbol}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="{Binding CurrentPlayerColor}"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1"
+              VerticalOptions="Center"
+              HorizontalOptions="Center"
+              RowDefinitions="*,*,*"
+              ColumnDefinitions="*,*,*"
+              RowSpacing="8"
+              ColumnSpacing="8">
+
+            <!-- Ligne 0 -->
+            <Button Grid.Row="0" Grid.Column="0"
+                    Text="{Binding Cells[0].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="0"
+                    Style="{StaticResource CellButtonStyle}" />
+
+            <Button Grid.Row="0" Grid.Column="1"
+                    Text="{Binding Cells[1].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="1"
+                    Style="{StaticResource CellButtonStyle}" />
+
+            <Button Grid.Row="0" Grid.Column="2"
+                    Text="{Binding Cells[2].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="2"
+                    Style="{StaticResource CellButtonStyle}" />
+
+            <!-- Ligne 1 -->
+            <Button Grid.Row="1" Grid.Column="0"
+                    Text="{Binding Cells[3].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="3"
+                    Style="{StaticResource CellButtonStyle}" />
+
+            <Button Grid.Row="1" Grid.Column="1"
+                    Text="{Binding Cells[4].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="4"
+                    Style="{StaticResource CellButtonStyle}" />
+
+            <Button Grid.Row="1" Grid.Column="2"
+                    Text="{Binding Cells[5].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="5"
+                    Style="{StaticResource CellButtonStyle}" />
+
+            <!-- Ligne 2 -->
+            <Button Grid.Row="2" Grid.Column="0"
+                    Text="{Binding Cells[6].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="6"
+                    Style="{StaticResource CellButtonStyle}" />
+
+            <Button Grid.Row="2" Grid.Column="1"
+                    Text="{Binding Cells[7].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="7"
+                    Style="{StaticResource CellButtonStyle}" />
+
+            <Button Grid.Row="2" Grid.Column="2"
+                    Text="{Binding Cells[8].Symbol}"
+                    Command="{Binding PlayCommand}"
+                    CommandParameter="8"
+                    Style="{StaticResource CellButtonStyle}" />
+
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="2"
+                             Spacing="16"
+                             Margin="0,24,0,0">
+
+            <Grid ColumnDefinitions="*,Auto,*"
+                  HorizontalOptions="FillAndExpand">
+
+                <Frame Grid.Column="0"
+                       BackgroundColor="#313244"
+                       CornerRadius="12"
+                       Padding="12,8"
+                       BorderColor="Transparent">
+                    <VerticalStackLayout>
+                        <Label Text="X Joueur X"
+                               FontSize="13"
+                               TextColor="#A6ADC8"
+                               HorizontalOptions="Center" />
+                        <Label Text="{Binding ScoreX}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#F38BA8"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label Grid.Column="1"
+                       Text="VS"
+                       FontSize="16"
+                       TextColor="#585B70"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       Margin="8,0" />
+
+                <Frame Grid.Column="2"
+                       BackgroundColor="#313244"
+                       CornerRadius="12"
+                       Padding="12,8"
+                       BorderColor="Transparent">
+                    <VerticalStackLayout>
+                        <Label Text="O Joueur O"
+                               FontSize="13"
+                               TextColor="#A6ADC8"
+                               HorizontalOptions="Center" />
+                        <Label Text="{Binding ScoreO}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#89B4FA"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+            <Button Text="Nouvelle partie"
+                    Command="{Binding ResetCommand}"
+                    BackgroundColor="#45475A"
+                    TextColor="#CDD6F4"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    HorizontalOptions="FillAndExpand" />
+
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>
