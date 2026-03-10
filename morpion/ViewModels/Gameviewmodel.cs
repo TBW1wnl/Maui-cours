@@ -51,7 +51,7 @@ public partial class GameViewModel : ObservableObject
             if (_isXTurn) ScoreX++;
             else ScoreO++;
 
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Victoire !",
                 $"Le joueur {(_isXTurn ? "X" : "O")} remporte la partie !",
                 "Super !");
@@ -61,7 +61,7 @@ public partial class GameViewModel : ObservableObject
         if (Cells.All(c => !string.IsNullOrEmpty(c.Symbol)))
         {
             _gameOver = true;
-            await Shell.Current.DisplayAlert("Match nul", "Personne ne gagne cette fois !", "OK");
+            await Shell.Current.DisplayAlertAsync("Match nul", "Personne ne gagne cette fois !", "OK");
             return;
         }
 
