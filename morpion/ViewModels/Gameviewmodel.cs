@@ -6,8 +6,6 @@ namespace MauiMorpion.ViewModels;
 
 public partial class GameViewModel : ObservableObject
 {
-    // ── Propriétés bindées ─────────────────────────────────────────────────
-
     [ObservableProperty]
     private ObservableCollection<Cell> cells = new(Enumerable.Range(0, 9).Select(_ => new Cell()));
 
@@ -22,8 +20,6 @@ public partial class GameViewModel : ObservableObject
 
     [ObservableProperty]
     private int scoreO;
-
-    // ── État interne ───────────────────────────────────────────────────────
 
     private bool _isXTurn = true;
     private bool _gameOver = false;
@@ -69,7 +65,6 @@ public partial class GameViewModel : ObservableObject
             return;
         }
 
-        // Changer de joueur
         _isXTurn = !_isXTurn;
         CurrentPlayerSymbol = _isXTurn ? "X" : "O";
         CurrentPlayerColor = _isXTurn ? "#F38BA8" : "#89B4FA";
