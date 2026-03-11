@@ -8,10 +8,12 @@ namespace MauiMorpion.ViewModels;
 
 public partial class GameViewModel : ObservableObject
 {
-    private readonly IAiPlayer _aiPlayer;
+    private readonly IAiPlayer            _aiPlayer;
+    private readonly IGameHistoryService  _history;
 
     [ObservableProperty]
-    private ObservableCollection<Cell> cells = new(Enumerable.Range(0, 9).Select(_ => new Cell()));
+    private ObservableCollection<Cell> cells =
+        new(Enumerable.Range(0, 9).Select(_ => new Cell()));
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TurnLabel))]
@@ -41,11 +43,11 @@ public partial class GameViewModel : ObservableObject
     private const string AiSymbol    = "O";
     private const string HumanSymbol = "X";
 
-    public string TurnLabel    => IsVsAi && CurrentPlayerSymbol == AiSymbol
-                                    ? "Tour de l'IA…"
-                                    : $"Tour du joueur {CurrentPlayerSymbol}";
+    public string TurnLabel   => IsVsAi && CurrentPlayerSymbol == AiSymbol
+                                   ? "Tour de l'IA…"
+                                   : $"Tour du joueur {CurrentPlayerSymbol}";
 
-    public string ScoreOLabel  => IsVsAi ? "🤖  IA" : "O  Joueur O";
+    public string ScoreOLabel => IsVsAi ? "IA" : "O Joueur O";
 
     public string BtnPvPBackground => IsVsAi ? "#313244" : "#89B4FA";
     public string BtnPvPTextColor  => IsVsAi ? "#A6ADC8" : "#1E1E2E";
@@ -62,9 +64,10 @@ public partial class GameViewModel : ObservableObject
         [0, 4, 8], [2, 4, 6]
     ];
 
-    public GameViewModel(IAiPlayer aiPlayer)
+    public GameViewModel(IAiPlayer aiPlayer, IGameHistoryService history)
     {
         _aiPlayer = aiPlayer;
+        _history  = history;
     }
 
     [RelayCommand]
@@ -116,7 +119,24 @@ public partial class GameViewModel : ObservableObject
 
             string winner = CurrentPlayerSymbol;
             if (winner == "X") ScoreX++;
-            else               ScoreO++;
+            else ScoreO++;
+
+            GameResult result;
+            string     winnerLabel;
+
+            if (IsVsAi)
+            {
+                (result, winnerLabel) = winner == HumanSymbol
+                    ? (GameResult.Win,  "Joueur X")
+                    : (GameResult.Loss, "IA");
+            }
+            else
+            {
+                result      = GameResult.Win;
+                winnerLabel = $"Joueur {winner}";
+            }
+
+            _history.Add(new GameHistoryEntry(DateTime.Now, GameMode, result, winnerLabel));
 
             string message = IsVsAi && winner == AiSymbol
                 ? "L'IA remporte la partie !"
@@ -129,6 +149,7 @@ public partial class GameViewModel : ObservableObject
         if (Cells.All(c => !string.IsNullOrEmpty(c.Symbol)))
         {
             _gameOver = true;
+            _history.Add(new GameHistoryEntry(DateTime.Now, GameMode, GameResult.Draw, "Match nul"));
             await Shell.Current.DisplayAlertAsync("Match nul", "Personne ne gagne cette fois !", "OK");
             return;
         }

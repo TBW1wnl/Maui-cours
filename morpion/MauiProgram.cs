@@ -20,10 +20,13 @@ public static class MauiProgram
             });
 
         builder.Services.AddSingleton<IAiPlayer, IAPlayer>();
+        builder.Services.AddSingleton<IGameHistoryService, FakeGameHistoryService>();
 
         builder.Services.AddTransient<GameViewModel>();
+        builder.Services.AddTransient<HistoryViewModel>();
 
         builder.Services.AddTransient<GamePage>();
+        builder.Services.AddTransient<HistoryPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

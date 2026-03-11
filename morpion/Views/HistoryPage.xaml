@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiMorpion.ViewModels"
+             x:Class="MauiMorpion.Views.HistoryPage"
+             x:DataType="vm:HistoryViewModel"
+             Title="Historique"
+             BackgroundColor="#1E1E2E">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Padding="24">
+
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,*,*"
+              ColumnSpacing="8"
+              Margin="0,0,0,16">
+
+            <Button Grid.Column="0" Text="Tous"
+                    Command="{Binding FilterAllCommand}"
+                    BackgroundColor="{Binding BtnAllBackground}"
+                    TextColor="{Binding BtnAllTextColor}"
+                    FontAttributes="Bold" CornerRadius="12" HeightRequest="40" FontSize="13" />
+
+            <Button Grid.Column="1" Text="PvP"
+                    Command="{Binding FilterPvPCommand}"
+                    BackgroundColor="{Binding BtnPvPBackground}"
+                    TextColor="{Binding BtnPvPTextColor}"
+                    FontAttributes="Bold" CornerRadius="12" HeightRequest="40" FontSize="13" />
+
+            <Button Grid.Column="2" Text="Joueur vs IA"
+                    Command="{Binding FilterAiCommand}"
+                    BackgroundColor="{Binding BtnAiBackground}"
+                    TextColor="{Binding BtnAiTextColor}"
+                    FontAttributes="Bold" CornerRadius="12" HeightRequest="40" FontSize="13" />
+
+        </Grid>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*,*,*"
+              ColumnSpacing="8"
+              Margin="0,0,0,16">
+
+            <Frame Grid.Column="0" BackgroundColor="#313244" CornerRadius="10" Padding="8" BorderColor="Transparent">
+                <VerticalStackLayout>
+                    <Label Text="{Binding TotalGames}" FontSize="22" FontAttributes="Bold"
+                           TextColor="#CDD6F4" HorizontalOptions="Center" />
+                    <Label Text="Total" FontSize="11" TextColor="#A6ADC8" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Grid.Column="1" BackgroundColor="#313244" CornerRadius="10" Padding="8" BorderColor="Transparent">
+                <VerticalStackLayout>
+                    <Label Text="{Binding TotalWins}" FontSize="22" FontAttributes="Bold"
+                           TextColor="#A6E3A1" HorizontalOptions="Center" />
+                    <Label Text="Victoires" FontSize="11" TextColor="#A6ADC8" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Grid.Column="2" BackgroundColor="#313244" CornerRadius="10" Padding="8" BorderColor="Transparent">
+                <VerticalStackLayout>
+                    <Label Text="{Binding TotalLosses}" FontSize="22" FontAttributes="Bold"
+                           TextColor="#F38BA8" HorizontalOptions="Center" />
+                    <Label Text="Défaites" FontSize="11" TextColor="#A6ADC8" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Grid.Column="3" BackgroundColor="#313244" CornerRadius="10" Padding="8" BorderColor="Transparent">
+                <VerticalStackLayout>
+                    <Label Text="{Binding TotalDraws}" FontSize="22" FontAttributes="Bold"
+                           TextColor="#A6ADC8" HorizontalOptions="Center" />
+                    <Label Text="Nuls" FontSize="11" TextColor="#A6ADC8" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+        </Grid>
+
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Rows}">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="8">
+                    <Label Text="🎮" FontSize="48" HorizontalOptions="Center" />
+                    <Label Text="Aucune partie jouée" FontSize="16"
+                           TextColor="#585B70" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:HistoryRow">
+                    <Frame BackgroundColor="#313244"
+                           CornerRadius="12"
+                           Padding="14,10"
+                           BorderColor="Transparent"
+                           Margin="0,0,0,8">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+
+                            <Label Grid.Column="0"
+                                   Text="{Binding ResultEmoji}"
+                                   FontSize="24"
+                                   VerticalOptions="Center"
+                                   Margin="0,0,12,0" />
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                <Label Text="{Binding ModeLabel}"
+                                       FontSize="13"
+                                       TextColor="#A6ADC8" />
+                                <Label Text="{Binding WinnerLabel}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding ResultColor}" />
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding DateLabel}"
+                                   FontSize="12"
+                                   TextColor="#585B70"
+                                   VerticalOptions="Center" />
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <!-- ── Effacer l'historique ──────────────────────────────────────── -->
+        <Button Grid.Row="3"
+                Text="🗑  Effacer l'historique"
+                Command="{Binding ClearHistoryCommand}"
+                BackgroundColor="#45475A"
+                TextColor="#F38BA8"
+                FontSize="15"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="46"
+                Margin="0,16,0,0" />
+
+    </Grid>
+</ContentPage>

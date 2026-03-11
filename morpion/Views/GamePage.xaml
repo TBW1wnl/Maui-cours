@@ -15,17 +15,30 @@
                              Spacing="12"
                              Margin="0,0,0,24">
 
-            <Label Text="Morpion"
-                   FontSize="32"
-                   FontAttributes="Bold"
-                   TextColor="#CDD6F4"
-                   HorizontalOptions="Center" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Grid.Column="0"
+                       Text="Morpion"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="#CDD6F4"
+                       VerticalOptions="Center" />
+
+                <Button Grid.Column="1"
+                        Text="Historique"
+                        Clicked="OnHistoryClicked"
+                        BackgroundColor="#313244"
+                        TextColor="#CDD6F4"
+                        FontSize="20"
+                        CornerRadius="12"
+                        WidthRequest="300"
+                        HeightRequest="50" />
+            </Grid>
 
             <Grid ColumnDefinitions="*,*"
                   ColumnSpacing="8">
 
                 <Button Grid.Column="0"
-                        Text="👥 Joueur vs Joueur"
+                        Text="Joueur vs Joueur"
                         Command="{Binding SetGameModeCommand}"
                         CommandParameter="{x:Static models:GameMode.PlayerVsPlayer}"
                         BackgroundColor="{Binding BtnPvPBackground}"
@@ -36,7 +49,7 @@
                         HeightRequest="44" />
 
                 <Button Grid.Column="1"
-                        Text="🤖 Joueur vs IA"
+                        Text="Joueur vs IA"
                         Command="{Binding SetGameModeCommand}"
                         CommandParameter="{x:Static models:GameMode.PlayerVsAI}"
                         BackgroundColor="{Binding BtnAiBackground}"
@@ -101,7 +114,7 @@
                     Style="{StaticResource CellButtonStyle}" />
 
         </Grid>
-
+        
         <VerticalStackLayout Grid.Row="2"
                              Spacing="16"
                              Margin="0,24,0,0">

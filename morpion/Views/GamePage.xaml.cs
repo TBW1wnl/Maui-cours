@@ -9,4 +9,7 @@ public partial class GamePage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    private async void OnHistoryClicked(object sender, EventArgs e)
+        => await Shell.Current.GoToAsync(nameof(HistoryPage));
 }
