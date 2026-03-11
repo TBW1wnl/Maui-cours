@@ -2,4 +2,5 @@
   <Project Path="morpion/morpion.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
+  <Project Path="MorpionTest/MorpionTest.csproj" Id="e95641ac-d13b-4d11-b674-62bf37d12b1e" />
 </Solution>
