@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
-using MauiMorpion.Views;
+using MauiMorpion.Services;
 using MauiMorpion.ViewModels;
+using MauiMorpion.Views;
 
 namespace MauiMorpion;
 
@@ -14,16 +15,14 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
             {
-                fonts.AddFont("OpenSans-Regular.ttf",    "OpenSansRegular");
-                fonts.AddFont("OpenSans-Semibold.ttf",   "OpenSansSemibold");
+                fonts.AddFont("OpenSans-Regular.ttf",  "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        // ── Injection de dépendances ──────────────────────────────────────
+        builder.Services.AddSingleton<IAiPlayer, IAPlayer>();
 
-        // ViewModel
         builder.Services.AddTransient<GameViewModel>();
 
-        // Vue
         builder.Services.AddTransient<GamePage>();
 
 #if DEBUG
