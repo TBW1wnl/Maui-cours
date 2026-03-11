@@ -20,7 +20,10 @@ public static class MauiProgram
             });
 
         builder.Services.AddSingleton<IAiPlayer, IAPlayer>();
-        builder.Services.AddSingleton<IGameHistoryService, FakeGameHistoryService>();
+
+        builder.Services.AddSingleton<SQLiteGameHistoryService>();
+        builder.Services.AddSingleton<IGameHistoryService>(sp =>
+            sp.GetRequiredService<SQLiteGameHistoryService>());
 
         builder.Services.AddTransient<GameViewModel>();
         builder.Services.AddTransient<HistoryViewModel>();
@@ -32,6 +35,11 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
-        return builder.Build();
+        var app = builder.Build();
+
+        var dbService = app.Services.GetRequiredService<SQLiteGameHistoryService>();
+        dbService.InitAsync().GetAwaiter().GetResult();
+
+        return app;
     }
 }
